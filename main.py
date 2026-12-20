@@ -28,12 +28,14 @@ else:
                 self[chunk] = v
                 return v
 
+        # Prebuild only the common short runs; __missing__ caches the rest
+        # on first sight, so a longer table would just cost startup time.
         enc = Enc(
             {
                 (bytes([c]) + b"\x01") * (length - 1) + bytes([c]): bytes([c])
                 + str(length).encode()
                 for c in range(97, 123)
-                for length in range(1, 10)
+                for length in range(1, 5)
             }
         )
         buf = bytearray(2 * n)
